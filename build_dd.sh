@@ -5,6 +5,8 @@
 
 # Fehler abfangen
 set -e
+export MSYSTEM=UCRT64
+export PATH="/ucrt64/bin:$PATH"
 
 # Ermittelt automatisch den Ordner, in dem dieses Skript gerade liegt
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE}" )" && pwd )"
@@ -22,13 +24,14 @@ pacman -S --needed --noconfirm \
     mingw-w64-ucrt-x86_64-qt6-base \
     mingw-w64-ucrt-x86_64-qt6-serialport \
     mingw-w64-ucrt-x86_64-toolchain \
-    make \
+    mingw-w64-ucrt-x86_64-make \
     mingw-w64-ucrt-x86_64-libusb \
     mingw-w64-ucrt-x86_64-flac \
     mingw-w64-ucrt-x86_64-cmake \
     mingw-w64-ucrt-x86_64-rcedit \
     mingw-w64-ucrt-x86_64-spdlog \
-    git
+	mingw-w64-ucrt-x86_64-gtest \
+    mingw-w64-ucrt-x86_64-git
 
 echo "=== 2. Wechsle in das Repository-Verzeichnis ==="
 if [ ! -d "$REPO_PATH" ]; then
@@ -53,6 +56,9 @@ cmake -G "MinGW Makefiles" \
       -B "$BUILD_DIR" \
       -S "$GUI_PATH" \
       -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_MAKE_PROGRAM=/ucrt64/bin/mingw32-make.exe \
+      -DCMAKE_C_COMPILER=/ucrt64/bin/gcc.exe \
+      -DCMAKE_CXX_COMPILER=/ucrt64/bin/g++.exe \
       -DDDD_ENABLE_CLANG_FORMAT=OFF \
       -DDDD_ENABLE_CLANG_TIDY=OFF
 
