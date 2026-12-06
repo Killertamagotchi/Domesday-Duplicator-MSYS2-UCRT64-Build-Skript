@@ -14,6 +14,13 @@ fi
 
 REPO_PATH="$START_DIR/$PROJECT_FOLDER"
 
+echo "=== Installiere/Überprüfe benötigte MSYS2-Pakete ==="
+pacman -Syu --noconfirm
+pacman -S --needed --noconfirm \
+    mingw-w64-ucrt-x86_64-git
+
+
+
 # === 1. ZENTRALES GIT-UPDATE ===
 echo ""
 echo "--> SCHRITT 1: Aktualisiere Quellcode von GitHub..."
